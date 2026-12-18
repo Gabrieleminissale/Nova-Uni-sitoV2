@@ -185,16 +185,19 @@
 
   // Inizializzazione: leggi URL params (deep-linking dal mega menu)
   const urlParams = new URLSearchParams(window.location.search);
-  const initFilter = (key, allowed) => {
+  // Accetta solo valori che corrispondono a un filtro esistente:
+  // un link scritto male viene ignorato invece di bloccare la pagina.
+  const initFilter = (key) => {
     const val = urlParams.get(key);
-    if (val && (!allowed || allowed.includes(val))) {
+    if (!val) return;
+    const radio = [...document.querySelectorAll(`input[name="${key}"]`)].find(r => r.value === val);
+    if (radio) {
       state[key] = val;
-      const radio = document.querySelector(`input[name="${key}"][value="${val}"]`);
-      if (radio) radio.checked = true;
+      radio.checked = true;
     }
   };
-  initFilter('ateneo', ['pegaso', 'mercatorum', 'sanraffaele']);
-  initFilter('livello', ['triennale', 'magistrale', 'ciclo-unico']);
+  initFilter('ateneo');
+  initFilter('livello');
   initFilter('ambito');
   const qInit = urlParams.get('q');
   if (qInit) {

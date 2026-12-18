@@ -115,8 +115,8 @@
         ['sport', 'Scienze Motorie'],
         ['ingegneri', 'Ingegneria'],
         ['informatic', 'Ingegneria'],
-        ['educazion', 'Scienze dell’Educazione'],
-        ['pedagogi', 'Scienze dell’Educazione']
+        ['educazion', "Scienze dell'Educazione"],
+        ['pedagogi', "Scienze dell'Educazione"]
       ];
       for (const [keyword, value] of map) {
         if (lower.includes(keyword)) {

@@ -1173,6 +1173,17 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
   max-width: 600px;
   margin-bottom: 2.5rem;
 }
+/* Pagina 404 */
+.page-hero--404 { min-height: 70vh; display: flex; align-items: center; }
+.page-hero__actions { display: flex; gap: 1rem; flex-wrap: wrap; margin-bottom: 2rem; }
+.page-hero__help {
+  font-family: var(--sans);
+  font-size: 0.95rem;
+  color: rgba(255,255,255,0.75);
+  line-height: 1.6;
+}
+.page-hero__help a { color: var(--gold); text-decoration: underline; text-underline-offset: 3px; }
+
 .page-hero__stats {
   display: flex;
   gap: 2.5rem;
