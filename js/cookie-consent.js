@@ -1,6 +1,6 @@
 /* ==========================================================================
    Nova Uni — cookie-consent.js
-   Banner GDPR-compliant + integrazione con Google Analytics Consent Mode v2
+   Banner cookie + Google Analytics 4 caricato solo dopo il consenso
    ========================================================================== */
 
 (() => {
@@ -8,6 +8,7 @@
 
   const STORAGE_KEY = 'novauni_cookie_consent_v1';
   const CONSENT_VERSION = '1';
+  const GA_ID = 'G-ZYQ7B6HPRJ';
 
   // ---- Storage helpers --------------------------------------------------
   const readConsent = () => {
@@ -30,25 +31,62 @@
     return obj;
   };
 
-  // ---- Apply consent to gtag --------------------------------------------
-  const applyConsent = (analytics) => {
-    if (typeof window.gtag === 'function') {
-      window.gtag('consent', 'update', {
-        analytics_storage: analytics ? 'granted' : 'denied'
-      });
+  // ---- Google Analytics -------------------------------------------------
+  // Finché l'utente non accetta, nessuna richiesta parte verso Google.
+  let gaLoaded = false;
+  const gtag = (...args) => {
+    window.dataLayer = window.dataLayer || [];
+    window.dataLayer.push(args);
+  };
+  if (typeof window.gtag !== 'function') window.gtag = gtag;
+
+  const loadAnalytics = () => {
+    window.gtag('consent', 'update', { analytics_storage: 'granted' });
+    if (gaLoaded) return;
+    gaLoaded = true;
+    window.gtag('js', new Date());
+    window.gtag('config', GA_ID);
+    const s = document.createElement('script');
+    s.async = true;
+    s.src = `https://www.googletagmanager.com/gtag/js?id=${GA_ID}`;
+    document.head.appendChild(s);
+  };
+
+  const deleteAnalyticsCookies = () => {
+    const host = location.hostname;
+    const domains = ['', host, `.${host}`, `.${host.replace(/^www\./, '')}`];
+    document.cookie.split(';').map(c => c.trim().split('=')[0])
+      .filter(name => name === '_ga' || name.startsWith('_ga_'))
+      .forEach(name => domains.forEach(d => {
+        document.cookie = `${name}=; Max-Age=0; path=/${d ? `; domain=${d}` : ''}`;
+      }));
+  };
+
+  const revokeAnalytics = () => {
+    if (gaLoaded) {
+      window.gtag('consent', 'update', { analytics_storage: 'denied' });
+      window[`ga-disable-${GA_ID}`] = true;
     }
+    deleteAnalyticsCookies();
   };
 
   // ---- Banner UI --------------------------------------------------------
   const banner = document.getElementById('cookieBanner');
   const acceptBtn = document.getElementById('cc-accept');
   const rejectBtn = document.getElementById('cc-reject');
+  const root = document.documentElement;
+
+  // Il pulsante WhatsApp resta visibile e si sposta sopra il banner.
+  const updateBannerOffset = () => {
+    if (!banner || banner.hidden) return;
+    root.style.setProperty('--cookie-banner-offset', `${banner.offsetHeight}px`);
+  };
 
   const showBanner = () => {
     if (!banner) return;
     banner.hidden = false;
     document.body.classList.add('has-cookie-banner');
-    // Piccolo delay per animazione di slide-in
+    updateBannerOffset();
     requestAnimationFrame(() => banner.classList.add('is-visible'));
   };
 
@@ -56,13 +94,16 @@
     if (!banner) return;
     banner.classList.remove('is-visible');
     document.body.classList.remove('has-cookie-banner');
+    root.style.removeProperty('--cookie-banner-offset');
     setTimeout(() => { banner.hidden = true; }, 300);
   };
+
+  window.addEventListener('resize', updateBannerOffset, { passive: true });
 
   // ---- Init -------------------------------------------------------------
   const saved = readConsent();
   if (saved) {
-    applyConsent(saved.analytics);
+    if (saved.analytics) loadAnalytics();
   } else {
     showBanner();
   }
@@ -71,14 +112,15 @@
   if (acceptBtn) {
     acceptBtn.addEventListener('click', () => {
       writeConsent(true);
-      applyConsent(true);
+      window[`ga-disable-${GA_ID}`] = false;
+      loadAnalytics();
       hideBanner();
     });
   }
   if (rejectBtn) {
     rejectBtn.addEventListener('click', () => {
       writeConsent(false);
-      applyConsent(false);
+      revokeAnalytics();
       hideBanner();
     });
   }

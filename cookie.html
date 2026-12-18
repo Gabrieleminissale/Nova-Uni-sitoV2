@@ -16,8 +16,7 @@
 
   <link rel="stylesheet" href="css/style.css">
 
-  <!-- Google Analytics 4 — Consent Mode v2 -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-ZYQ7B6HPRJ"></script>
+  <!-- Google Analytics 4: lo script Google viene caricato da js/cookie-consent.js solo dopo "Accetta tutti" -->
   <script>
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
@@ -25,11 +24,8 @@
       'ad_storage': 'denied',
       'ad_user_data': 'denied',
       'ad_personalization': 'denied',
-      'analytics_storage': 'denied',
-      'wait_for_update': 500
+      'analytics_storage': 'denied'
     });
-    gtag('js', new Date());
-    gtag('config', 'G-ZYQ7B6HPRJ', { anonymize_ip: true });
   </script>
 </head>
 <body class="page-legal-body">
@@ -96,7 +92,7 @@
     <article class="legal-content">
 
       <div class="legal-meta">
-        <strong>Ultimo aggiornamento:</strong> 29 aprile 2026 &nbsp;·&nbsp; <strong>Versione:</strong> 1.0
+        <strong>Ultimo aggiornamento:</strong> 18 dicembre 2026 &nbsp;·&nbsp; <strong>Versione:</strong> 1.1
       </div>
 
       <div class="legal-toc">
@@ -123,7 +119,7 @@
 
       <h3>Cookie analitici di terze parti (opzionali)</h3>
       <p>Sono cookie che misurano in forma <strong>anonimizzata e aggregata</strong> il traffico del sito (numero di visitatori, pagine più viste, durata media della visita), per aiutarci a migliorare i contenuti. Vengono attivati <strong>solo dopo il consenso esplicito dell'utente</strong> attraverso il banner.</p>
-      <p>Su novauni.it utilizziamo <strong>Google Analytics 4</strong> con configurazione <em>Consent Mode v2</em> e anonimizzazione dell'indirizzo IP.</p>
+      <p>Su novauni.it utilizziamo <strong>Google Analytics 4</strong>. Prima del consenso lo script di Google Analytics non viene caricato e il sito non invia dati a Google per finalità statistiche. Se rifiuti, la situazione resta invariata. Google Analytics 4 non registra né conserva gli indirizzi IP.</p>
 
       <h3>Cookie di profilazione e marketing</h3>
       <p><strong>Non utilizziamo cookie di profilazione, marketing o pubblicità mirata.</strong> Non condividiamo dati con piattaforme pubblicitarie come Meta Pixel, Google Ads o simili.</p>
@@ -177,10 +173,10 @@
       <p>Al primo accesso al sito, viene mostrato un banner con tre opzioni:</p>
       <ul>
         <li><strong>Accetta tutti</strong>: attiva i cookie tecnici e quelli analitici di Google Analytics;</li>
-        <li><strong>Rifiuta non essenziali</strong>: attiva solo i cookie tecnici, lasciando disattivati gli analitici;</li>
+        <li><strong>Rifiuta non essenziali</strong>: attiva solo i cookie tecnici. Google Analytics non viene caricato;</li>
         <li><strong>Cookie policy</strong>: rimanda a questa pagina.</li>
       </ul>
-      <p>Puoi modificare le tue preferenze in qualsiasi momento cliccando sul link <strong>"Preferenze cookie"</strong> presente nel footer di tutte le pagine del sito.</p>
+      <p>Puoi modificare le tue preferenze in qualsiasi momento cliccando sul link <strong>"Preferenze cookie"</strong> presente nel footer di tutte le pagine del sito. Se revochi il consenso, il sito interrompe la raccolta statistica e cancella i cookie <code>_ga</code> dal tuo browser.</p>
 
       <h2 id="browser">5. Disabilitazione dal browser</h2>
       <p>In alternativa, è possibile gestire o disabilitare i cookie direttamente dalle impostazioni del proprio browser. Di seguito i link alle istruzioni ufficiali dei principali browser:</p>

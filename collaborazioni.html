@@ -28,8 +28,7 @@
 
   <link rel="stylesheet" href="css/style.css">
 
-  <!-- Google Analytics 4 — Consent Mode v2 (default: tutto negato finché l'utente non accetta i cookie) -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-ZYQ7B6HPRJ"></script>
+  <!-- Google Analytics 4: lo script Google viene caricato da js/cookie-consent.js solo dopo "Accetta tutti" -->
   <script>
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
@@ -37,11 +36,8 @@
       'ad_storage': 'denied',
       'ad_user_data': 'denied',
       'ad_personalization': 'denied',
-      'analytics_storage': 'denied',
-      'wait_for_update': 500
+      'analytics_storage': 'denied'
     });
-    gtag('js', new Date());
-    gtag('config', 'G-ZYQ7B6HPRJ', { anonymize_ip: true });
   </script>
 </head>
 <body>

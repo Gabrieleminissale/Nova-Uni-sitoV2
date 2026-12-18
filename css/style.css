@@ -2052,8 +2052,14 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
   .whatsapp-fab__label { display: none; }
 }
 
-/* Nasconde il FAB mentre il banner cookie è aperto (UX + compliance) */
-body.has-cookie-banner .whatsapp-fab { opacity: 0; pointer-events: none; }
+/* Con il banner cookie aperto il FAB sale sopra il banner, senza coprirne i pulsanti */
+body.has-cookie-banner .whatsapp-fab {
+  bottom: calc(var(--cookie-banner-offset, 0px) + 1.5rem + 16px);
+  transition: bottom 0.3s ease, transform 0.25s ease, box-shadow 0.25s ease, background 0.2s ease;
+}
+@media (max-width: 768px) {
+  body.has-cookie-banner .whatsapp-fab { bottom: calc(var(--cookie-banner-offset, 0px) + 1rem + 12px); }
+}
 
 /* ==========================================================================
    Cookie consent banner
