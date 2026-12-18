@@ -8,6 +8,7 @@
   --navy-light: #263f72;
   --gold: #f0a500;
   --gold-light: #f7c44a;
+  --gold-text: #946200; /* oro scuro per testi su fondo chiaro (contrasto WCAG AA) */
   --cream: #faf9f6;
   --white: #ffffff;
   --text: #111827;
@@ -246,7 +247,7 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
   font-family: var(--sans);
   font-size: 0.65rem;
   font-weight: 600;
-  color: rgba(255,255,255,0.35);
+  color: rgba(255,255,255,0.65);
   letter-spacing: 0.18em;
   text-transform: uppercase;
   margin-bottom: 0.875rem;
@@ -316,7 +317,7 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
 }
 .stat--featured .stat__num,
 .stat--featured .stat__label { color: var(--navy-dark); }
-.stat--featured .stat__sub { color: rgba(17,30,58,0.7); }
+.stat--featured .stat__sub { color: rgba(17,30,58,0.85); }
 
 .hero__fade {
   position: absolute;
@@ -336,11 +337,13 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
   font-family: var(--sans);
   font-size: 0.75rem;
   font-weight: 600;
-  color: var(--gold);
+  color: var(--gold-text);
   letter-spacing: 0.18em;
   text-transform: uppercase;
   margin-bottom: 1rem;
 }
+/* Su fondo scuro l'oro brillante ha già un buon contrasto */
+.testimonials .section__eyebrow { color: var(--gold); }
 .section__title {
   font-family: var(--serif);
   font-size: clamp(2rem, 3.5vw, 3rem);
@@ -454,7 +457,7 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
 .how__step-num {
   font-family: var(--serif);
   font-size: 3rem;
-  color: var(--gold);
+  color: var(--gold-text);
   line-height: 1;
   min-width: 72px;
 }
@@ -524,7 +527,7 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
 }
 .testimonial__role {
   font-family: var(--sans);
-  color: rgba(255,255,255,0.5);
+  color: rgba(255,255,255,0.65);
   font-size: 0.8rem;
   margin-top: 2px;
 }
@@ -816,7 +819,7 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
 .form__legal {
   font-family: var(--sans);
   font-size: 0.75rem;
-  color: var(--text-muted);
+  color: #5b6170;
   line-height: 1.5;
 }
 .form__success {
@@ -827,7 +830,7 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
 }
 .form__success-icon {
   font-size: 3rem;
-  color: var(--gold);
+  color: var(--gold-text);
   margin-bottom: 1rem;
 }
 .form__success-title {
@@ -927,7 +930,7 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
   gap: 1rem;
   font-family: var(--sans);
   font-size: 0.8rem;
-  color: rgba(255,255,255,0.35);
+  color: rgba(255,255,255,0.65);
 }
 
 /* ==========================================================================
@@ -1621,7 +1624,7 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
    Pagina /certificazioni
    ========================================================================== */
 
-.navbar__link.is-active { color: var(--gold); }
+.navbar__link.is-active { color: var(--gold-text); }
 
 /* Sezione prodotto (zig-zag) */
 .product-section { padding: 6rem 0; background: var(--white); }
@@ -1715,7 +1718,7 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
   line-height: 1.15;
   color: var(--navy-dark);
 }
-.product__title em { color: var(--gold); }
+.product__title em { color: var(--gold-text); }
 
 .product__desc {
   font-family: var(--sans);
@@ -1746,7 +1749,7 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
   width: 22px; height: 22px;
   border-radius: 50%;
   background: rgba(240,165,0,0.15);
-  color: var(--gold);
+  color: var(--gold-text);
   font-weight: 700;
   font-size: 0.75rem;
   display: inline-flex;
@@ -1822,7 +1825,7 @@ button { font-family: inherit; cursor: pointer; border: none; background: none; 
 .process__step-num {
   font-family: var(--serif);
   font-size: 3rem;
-  color: var(--gold);
+  color: var(--gold-text);
   line-height: 1;
   margin-bottom: 1rem;
 }
@@ -2107,7 +2110,7 @@ body.has-cookie-banner .whatsapp-fab {
   margin: 0;
 }
 .cookie-banner__content a {
-  color: var(--gold);
+  color: var(--gold-text);
   font-weight: 600;
   text-decoration: underline;
 }
@@ -2198,7 +2201,7 @@ body.has-cookie-banner .whatsapp-fab {
 }
 .legal-content strong { color: var(--navy-dark); font-weight: 600; }
 .legal-content a {
-  color: var(--gold);
+  color: var(--gold-text);
   text-decoration: underline;
   text-underline-offset: 2px;
 }

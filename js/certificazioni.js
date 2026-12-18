@@ -49,7 +49,7 @@
   const certParam = (params.get('cert') || '').toLowerCase();
   const certSelect = document.getElementById('cf-cert');
   if (certSelect && certParam) {
-    const map = { inglese: 'Inglese B2', eipass: 'EIPASS', entrambe: 'Entrambe' };
+    const map = { inglese: 'Inglese, livello da valutare', eipass: 'EIPASS', entrambe: 'Inglese + EIPASS' };
     const target = map[certParam];
     if (target) {
       for (const opt of certSelect.options) {
